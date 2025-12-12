@@ -1,0 +1,21 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// Model Room สำหรับระบบจองห้อง
+model Vehicle {
+  id            Int      @id @default(autoincrement())
+  plateNumber   String
+  brand         String
+  model         String
+  vehicleType   String
+  capacity      Int?
+  status        Boolean  @default(true)
+}
